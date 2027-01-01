@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "OeisA402716.a_small_values",
+    "OeisA402716.mis_projection_lower_bound",
+    "OeisA402716.bollobas_cockayne_private_neighbor",
+    "OeisA402716.star_partition_connectivity_bound",
+    "OeisA402716.clique_with_leaves"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

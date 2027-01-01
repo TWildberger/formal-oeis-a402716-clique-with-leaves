@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+title: "Unconditional Resolution of Open Conjecture OeisA402716.clique_with_leaves via Bollobas-Cockayne Star Partitions and Signed Multilinear Projections"
+message: "If you use this formalization, please cite it using the metadata from this file."
+type: software
+license: Apache-2.0
+date-released: 2027-01-01
+authors:
+  - given-names: Tyler
+    family-names: Wildberger
+    orcid: "https://orcid.org/0009-0004-8896-0539"
+repository-code: "https://github.com/TWildberger/formal-oeis-a402716-clique-with-leaves"

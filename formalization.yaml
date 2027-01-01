@@ -1,0 +1,141 @@
+version: v0.4
+project:
+  name: "Unconditional Resolution of Open Conjecture OeisA402716.clique_with_leaves via Bollobas-Cockayne Star Partitions and Signed Multilinear Projections"
+  description: >-
+    Stock-Mathlib Lean 4.36.0 (fc4f59e577feb1a4956671bc04ac18aaaf8cd842) formalization
+    unconditionally resolving the open extremal graph-polynomial conjecture
+    OeisA402716.clique_with_leaves from google-deepmind/formal-conjectures
+    (FormalConjectures/OEIS/402716.lean, @[category research open, AMS 5]), with 0 sorrys
+    (outside Challenge.lean stubs), 0 native_decide, 0 Lean.ofReduceBool / Lean.ofReduceNat,
+    and standard Lean axioms ([propext, Classical.choice, Quot.sound]).
+    The upstream bitmask-list definitions (graphs, alternating, terms, a) and the target theorem
+    statement OeisA402716.clique_with_leaves are copied verbatim from
+    FormalConjectures/OEIS/402716.lean; this repository supplies four companion structural
+    theorems and the complete proof (proof developed under Tyler Wildberger's direction; prior
+    published proof of the OEIS A402716 conjecture unknown):
+    (T01) exact small-order evaluations a(1) = 0, a(2) = 1, a(3) = 3, a(4) = 5, a(5) = 9;
+    (T02) the maximal-independent-set multilinear projection bound proving that every maximal
+    independent set A of a finite simple graph G yields at least 2^(|V| - |A|) subsets S with
+    nonzero independence-polynomial evaluation I(G[S]; -1) != 0;
+    (T03) the Bollobas-Cockayne (1979) external-private-neighbor theorem proving that every
+    connected finite simple graph on |V| >= 2 admits a minimum-cardinality dominating set D in
+    which every x in D has an external private neighbor y not in D;
+    (T04) the overlap-free connected star-partition signed-projection bound proving that any
+    partition of a connected graph into k >= 2 star blocks of sizes >= 2 yields at least
+    2^k * (2 + sum_i (2^(|B_i| - 2) - 1)) - 2 nonzero supports (attained with equality on
+    pendant-P_2-leg co-minimizer trees at n = 5, 6, 7, 8); and
+    (T05) OeisA402716.clique_with_leaves: for every n >= 1, a(n) is the least value of
+    2^k - k - 1 + 2^(k - 1) * sum_{i=1}^k (2^(l_i) - 1) over all 1 <= k <= n and weak
+    compositions sum_i l_i = n - k, combining missing-center-edge two-block compensation when
+    all l_i >= 2 with secant-line discrete convexity when some l_i = 1.
+  authors:
+  - name: Tyler Wildberger
+    orcid: 0009-0004-8896-0539
+    github: TWildberger
+  license: Apache-2.0
+  responsible_maintainers:
+  - name: Tyler Wildberger
+    orcid: 0009-0004-8896-0539
+    github: TWildberger
+classification:
+  arxiv:
+  - math.CO
+  - cs.LO
+  msc2020:
+  - '05C69'
+  - '05C31'
+  - '05C35'
+  - '68V20'
+sources:
+- title: "Graph-theoretic parameters concerning domination, independence, and irredundance"
+  authors:
+  - Bela Bollobas
+  - Ernest J. Cockayne
+  type: paper
+  relationship: formalizes
+  id: https://doi.org/10.1002/jgt.3190030306
+  location: "Journal of Graph Theory 3(3) (1979), 241-249"
+  note: >-
+    Establishes (Proposition 1) that choosing a minimum dominating set maximizing induced
+    internal edges guarantees an external private neighbor for every non-isolated vertex in D,
+    formalized for connected nontrivial graphs in OeisA402716.bollobas_cockayne_private_neighbor.
+- title: "OEIS Sequence A402716: Minimum number of nonzero terms in 1 - prod_{uv in E(G)} (1 - x_u x_v) mod (x_i^2 - x_i) over connected graphs on n vertices"
+  authors:
+  - The OEIS Contributors
+  type: web
+  relationship: formalizes
+  id: https://oeis.org/A402716
+  note: >-
+    Poses the open clique-with-leaves extremal formula for a(n) (verified computationally on
+    OEIS for n <= 16), proved unconditionally for all n >= 1 in OeisA402716.clique_with_leaves.
+- title: "Formal Conjectures: OEIS/402716.lean"
+  authors:
+  - The Formal Conjectures Authors
+  type: repository
+  relationship: formalizes
+  id: https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/OEIS/402716.lean
+  note: >-
+    Upstream Lean 4 definitions OeisA402716.{graphs, alternating, terms, a} and open conjecture
+    statement OeisA402716.clique_with_leaves (@[category research open, AMS 5]).
+status:
+  scope: >-
+    Complete stock-Mathlib Lean 4.36.0 proofs of all five theorems declared in comparator.json
+    (0 sorrys outside Challenge.lean stubs, 0 native_decide, standard axioms only).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini Carbon
+    - GPT-6.3 Astra
+    - Claude Opus 5.6
+    framework: Google Antigravity
+    tool_setup: >-
+      Under the direction of Tyler Wildberger, exhaustive connected-graph and unlabeled-tree
+      diagnostics, signed multilinear-projection lemmas, and clean-room stock-Mathlib Lean 4.36.0
+      proofs were developed and verified via Audit.lean, leanchecker --fresh, lake comparator,
+      and negative mutation rejection checks.
+fidelity:
+  divergences: []
+review:
+  status: >-
+    Reviewed by Tyler Wildberger against Bollobas-Cockayne (1979), OEIS A402716, and upstream
+    google-deepmind/formal-conjectures/FormalConjectures/OEIS/402716.lean.
+  reviewers:
+  - Tyler Wildberger
+alignment:
+  namespace: OeisA402716
+  statements:
+  - source: "Upstream test evaluations a(1)..a(5) in FormalConjectures/OEIS/402716.lean"
+    lean: OeisA402716.a_small_values
+    module: Solution
+    status: proved
+    note: "Proves a 1 = 0, a 2 = 1, a 3 = 3, a 4 = 5, and a 5 = 9 from the closed-form extremal characterization."
+  - source: "Maximal-independent-set multilinear projection lower bound"
+    lean: OeisA402716.mis_projection_lower_bound
+    module: Solution
+    status: proved
+    note: "Proves 2^(|V| - |A|) <= #{S <= V : I(G[S]; -1) != 0} for any maximal independent set A."
+  - source: "Bollobas-Cockayne (1979) external private neighbor theorem"
+    lean: OeisA402716.bollobas_cockayne_private_neighbor
+    module: Solution
+    status: proved
+    note: "Proves existence of a minimum dominating set D with an external private neighbor for every x in D."
+  - source: "Connected star-partition signed-projection lower bound"
+    lean: OeisA402716.star_partition_connectivity_bound
+    module: Solution
+    status: proved
+    note: "Proves 2^k * (2 + sum_i (2^(|B_i| - 2) - 1)) - 2 <= #{S <= V : I(G[S]; -1) != 0}."
+  - source: "Open conjecture OeisA402716.clique_with_leaves (FormalConjectures/OEIS/402716.lean)"
+    lean: OeisA402716.clique_with_leaves
+    module: Solution
+    status: proved
+    note: "Unconditionally proves IsLeast of the clique-with-leaves set for OeisA402716.a n (all n >= 1)."
+acknowledgements: >-
+  Lean 4, Mathlib, Comparator, Google DeepMind Formal Conjectures, OEIS Foundation,
+  Bela Bollobas, and Ernest J. Cockayne.
